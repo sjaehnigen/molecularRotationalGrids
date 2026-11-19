@@ -15,6 +15,19 @@ import MDAnalysis as md
 
 from molgri.utils.arrays import iter_elements_nested, nested_numpy_types_to_python_types
 
+# dictionary for atom-name-to-element conversion
+
+_numeric_types = {"1": "H", "2": "C", "3": "O", "4": "O", "5": "O", "6": "Zr", "7": "Ar"}
+
+_names_by_element = {
+    "H":  ["HW1", "HW2", "HD", "HD1", "HD2", "HE1", "HE2", "HG", "HZ"],
+    "C":  ["CG", "CZ", "CD1", "CD2", "CE1", "CE2"] + [f"C{i}" for i in range(1, 7)],
+    "O":  ["OW"],
+    "F":  [f"F{i}" for i in range(1, 7)],
+    "Ar": ["AR"],
+}
+
+dict_labels = _numeric_types | {name: el for el, names in _names_by_element.items() for name in names}
 
 def write_object(my_object, filename) -> None:
     file_extension = os.path.splitext(filename)[1]
@@ -149,9 +162,6 @@ def _read_molecular_structure(filename: str, *args, **kwargs) -> md.Universe:
 
     # guess masses
     u.add_TopologyAttr('elements')
-    dict_labels = {"1": "H", "2": "C", "3": "O", "4": "O", "5": "O", "6": "Zr", "OW": "O", "HW1": "H", "HW2": "H",
-                   "7": "Ar", "AR": "Ar", "CD1": "C", "CD2": "C", "CE1": "C", "CE2": "C", "CG": "C", "CZ": "C", "HD1": "H",
-                   "HD2": "H", "HE1": "H", "HE2": "H", "HG": "H", "HZ": "H"}
     initial_labels = u.atoms.names
     u.atoms.elements = [dict_labels[name] if name in dict_labels.keys() else name for name in u.atoms.names]
 

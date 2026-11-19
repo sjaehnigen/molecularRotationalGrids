@@ -17,7 +17,7 @@ from MDAnalysis.coordinates.memory import MemoryReader
 from molgri.molecules.find_unit_cell import get_cuboid_cell_side_lengths, wrap_multiple_atoms_to_cuboid_cell, wrap_to_cuboid_cell
 from molgri.molecules.assignment import assign_to_cartesian_translation_grid, assign_to_spherical_grid, assign_to_best_orientation
 
-from workflow.helpers.io import get_num_atoms, read_object, write_object
+from workflow.helpers.io import get_num_atoms, read_object, write_object, dict_labels
 
 ##################################### POSITION ASSIGNMENT ####################################################
 
@@ -86,9 +86,6 @@ rule wrap_trajectory2cuboid_cell:
         u = Universe(input.structure, input.trajectory)
         u.add_TopologyAttr('elements')
         u.add_TopologyAttr('names')
-        dict_labels = {"1": "H", "2": "C", "3": "O", "4": "O", "5": "O", "6": "Zr", "OW": "O", "HW1": "H", "HW2": "H",
-                       "7": "Ar", "CD1": "C", "CD2": "C", "CE1": "C", "CE2": "C", "CG": "C", "CZ": "C", "HD1": "H",
-                       "HD2": "H", "HE1": "H", "HE2": "H", "HG": "H", "HZ": "H", "Z": "Zr", "A": "Ar"}
         #initial_labels = u.atoms.names
         u.atoms.elements = [dict_labels[name] if name in dict_labels.keys() else name for name in u.atoms.types]
         u.atoms.names = [dict_labels[name] if name in dict_labels.keys() else name for name in u.atoms.types]

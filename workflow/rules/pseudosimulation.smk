@@ -3,7 +3,7 @@ Everything here is saved to the pseudosimulation/gromacs folder: creating a stru
 """
 from MDAnalysis.topology.guessers import guess_masses
 
-from workflow.helpers.io import read_object, write_object
+from workflow.helpers.io import read_object, write_object, dict_labels
 
 rule copy_molecular_files_from_input:
     """
@@ -73,9 +73,6 @@ rule create_pseudotrajectory:
         u=pt
         u.add_TopologyAttr('elements')
         u.add_TopologyAttr('names')
-        dict_labels = {"1": "H", "2": "C", "3": "O", "4": "O", "5": "O", "6": "Zr", "OW": "O", "HW1": "H", "HW2": "H",
-                       "7": "Ar", "AR": "Ar", "CD1": "C", "CD2": "C", "CE1": "C", "CE2": "C", "CG": "C", "CZ": "C", "HD1": "H",
-                       "HD2": "H", "HE1": "H", "HE2": "H", "HG": "H", "HZ": "H"}
         #initial_labels = u.atoms.names
         u.atoms.elements = [dict_labels[name] if name in dict_labels.keys() else name for name in u.atoms.types]
         u.atoms.names = [dict_labels[name] if name in dict_labels.keys() else name for name in u.atoms.types]
